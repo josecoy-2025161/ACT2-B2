@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle Pedido</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .contenedor {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .titulo {
+            text-align: center;
+            color: #2d6a4f;
+            margin-bottom: 20px;
+        }
+
+        /* BOTONES */
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .agregar { background: #52b788; }
+        .editar { background: #4895ef; }
+        .eliminar { background: #e63946; }
+        .home { background: #f4a261; }
+
+        /* BUSCAR */
+        .buscar-box {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .buscar-box input {
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #b7e4c7;
+            outline: none;
+        }
+
+        /* TABLA */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #52b788;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #ddd;
+        }
+
+        tbody tr:hover {
+            background: #f1fdf6;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <div class="tarjeta">
+
+        <h2 class="titulo">Gestión de Detalles sobre Pedidos</h2>
+
+        <!-- BOTONES -->
+        <div class="acciones">
+            <a th:href="@{/detalle-pedido/nuevo}" class="btn agregar">Agregar detalles</a>
+            <a th:href="@{/home}" class="btn home">Volver a Home</a>
+        </div>
+
+        <!-- TABLA -->
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cantidad</th>
+                <th>Precio Unitario</th>
+                <th>ID Pedido</th>
+                <th>ID Producto</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="detalle : ${detalle}">
+                <td th:text="${detalle.idDetalle}"></td>
+                <td th:text="${detalle.cantidadPedido} + ' unidades'"></td>
+                <td th:text="'Q ' + ${detalle.precioUnitario}"></td>
+                <td th:text="${detalle.idPedido}"></td>
+                <td th:text="${detalle.idProducto}"></td>
+
+                <td>
+                    <!-- EDITAR -->
+                    <a th:href="@{/detalle-pedido/editar/{id}(id=${detalle.idDetalle})}"
+                       class="btn editar">Editar</a>
+
+                    <!-- ELIMINAR -->
+                    <a th:href="@{/detalle-pedido/eliminar/{id}(id=${detalle.idDetalle})}" class="btn eliminar"
+                       onclick="return confirm('¿Seguro que deseas eliminar los detalles de este pedido?')">Eliminar</a>
+                </td>
+
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>

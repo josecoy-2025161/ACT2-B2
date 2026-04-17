@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        .tarjeta {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .titulo {
+            font-size: 30px;
+            color: #2d6a4f;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            font-size: 16px;
+            color: #52796f;
+            margin-bottom: 10px;
+        }
+
+        .usuario {
+            font-weight: bold;
+            color: #1b4332;
+        }
+
+        .mensaje {
+            font-size: 14px;
+            color: #40916c;
+            margin-bottom: 25px;
+        }
+
+        .acciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .boton {
+            display: block;
+            text-decoration: none;
+            padding: 12px;
+            background: #52b788;
+            color: white;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background: #40916c;
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff6b6b;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #d90429;
+            transform: translateY(-2px);
+        }
+
+        form {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <div class="tarjeta">
+        <h1 class="titulo">Bienvenido</h1>
+
+        <p class="subtitulo">Hola,
+            <span class="usuario" th:text="${correo}"></span>
+        </p>
+
+        <p class="mensaje">Has iniciado sesión correctamente</p>
+
+        <div class="acciones">
+            <a class="boton" th:href="@{/categoria}">Categorías</a>
+            <a class="boton" th:href="@{/detalle-pedido}">Detalle Pedido</a>
+            <a class="boton" th:href="@{/pedido}">Pedidos</a>
+            <a class="boton" th:href="@{/producto}">Productos</a>
+            <a class="boton" th:href="@{/usuario}">Usuarios</a>
+            </div>
+        </div>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="logout-btn">
+                Cerrar sesión
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

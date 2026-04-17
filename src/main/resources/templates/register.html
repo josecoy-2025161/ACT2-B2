@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .tarjeta {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .titulo {
+            font-size: 26px;
+            color: #2d6a4f;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            font-size: 14px;
+            color: #52796f;
+            margin-bottom: 25px;
+        }
+
+        .campo {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            color: #344e41;
+            margin-bottom: 5px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #b7e4c7;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .campo input:focus {
+            border-color: #52b788;
+            box-shadow: 0 0 5px rgba(82, 183, 136, 0.5);
+        }
+
+        .boton {
+            width: 100%;
+            padding: 12px;
+            background: #52b788;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .boton:hover {
+            background: #40916c;
+        }
+
+        .link {
+            display: block;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #2d6a4f;
+            text-decoration: none;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: #9d0208;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <div class="tarjeta">
+        <h2 class="titulo">Registro</h2>
+        <p class="subtitulo">Crea tu cuenta para continuar</p>
+
+        <form th:action="@{/register}" th:object="${usuario}" method="post">
+
+            <div class="campo">
+                <label>Nombre</label>
+                <input type="text" th:field="*{nombreUsuario}" required minlength="2" maxlength="60">
+                <div class="error" th:if="${#fields.hasErrors('nombreUsuario')}" th:errors="*{nombreUsuario}"></div>
+            </div>
+
+            <div class="campo">
+                <label>Apellido</label>
+                <input type="text" th:field="*{apellidoUsuario}" required minlength="2" maxlength="60">
+                <div class="error" th:if="${#fields.hasErrors('apellidoUsuario')}" th:errors="*{apellidoUsuario}"></div>
+            </div>
+
+            <div class="campo">
+                <label>Edad</label>
+                <input type="number" th:field="*{edadUsuario}" required min="1" max="120" step="1">
+                <div class="error" th:if="${#fields.hasErrors('edadUsuario')}" th:errors="*{edadUsuario}"></div>
+            </div>
+
+            <div class="campo">
+                <label>Correo</label>
+                <input type="email" th:field="*{correoUsuario}" required>
+                <div class="error" th:if="${#fields.hasErrors('correoUsuario')}" th:errors="*{correoUsuario}"></div>
+            </div>
+
+            <div class="campo">
+                <label>Contraseña</label>
+                <input type="password" th:field="*{passwordUser}" required minlength="6">
+                <div class="error" th:if="${#fields.hasErrors('passwordUser')}" th:errors="*{passwordUser}"></div>
+            </div>
+
+            <button type="submit" class="boton">Registrarse</button>
+
+        </form>
+
+        <a class="link" th:href="@{/login}">¿Ya tienes cuenta? Inicia sesión</a>
+    </div>
+</div>
+
+</body>
+</html>

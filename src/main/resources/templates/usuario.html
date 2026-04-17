@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Usuarios</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .contenedor {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .titulo {
+            text-align: center;
+            color: #2d6a4f;
+            margin-bottom: 20px;
+        }
+
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .agregar { background: #52b788; }
+        .editar { background: #4895ef; }
+        .eliminar { background: #e63946; }
+        .home { background: #f4a261; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #52b788;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #ddd;
+        }
+
+        tbody tr:hover {
+            background: #f1fdf6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <div class="tarjeta">
+
+        <h2 class="titulo">Gestión de Usuarios</h2>
+
+        <!-- BOTONES PRINCIPALES -->
+        <div class="acciones">
+            <a th:href="@{/usuario/nuevo}" class="btn agregar">Agregar usuario</a>
+            <a th:href="@{/home}" class="btn home">Volver a Home</a>
+        </div>
+
+        <!-- TABLA -->
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Edad</th>
+                <th>Correo</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="usuario : ${usuario}">
+                <td th:text="${usuario.idUsuario}"></td>
+                <td th:text="${usuario.nombreUsuario}"></td>
+                <td th:text="${usuario.apellidoUsuario}"></td>
+                <td th:text="${usuario.edadUsuario}"></td>
+                <td th:text="${usuario.correoUsuario}"></td>
+
+                <td>
+                    <!-- EDITAR -->
+                    <a th:href="@{/usuario/editar/{id}(id=${usuario.idUsuario})}"
+                       class="btn editar">Editar</a>
+
+                    <!-- ELIMINAR -->
+                    <a th:href="@{/usuario/eliminar/{id}(id=${usuario.idUsuario})}" class="btn eliminar"
+                       onclick="return confirm('¿Seguro que deseas eliminar este usuario?')">Eliminar</a>
+                </td>
+
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>
